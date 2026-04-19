@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GKKa Meal – Jalalabad</title>
+
+<style>
+:root {
+--primary-color: #ff4757;
+--secondary-color: #ffa502;
+--bg-color: #f1f2f6;
+--card-bg: #ffffff;
+--text-main: #2f3542;
+--text-muted: #747d8c;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+background-color: var(--bg-color);
+color: var(--text-main);
+padding-bottom: 90px;
+}
+
+/* HEADER */
+header {
+background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+color: white;
+padding: 30px 20px 60px;
+text-align: center;
+border-bottom-left-radius: 30px;
+border-bottom-right-radius: 30px;
+animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+from { transform: translateY(-50px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+
+header h1 {
+font-size: 28px;
+}
+
+.container {
+padding: 0 20px;
+max-width: 600px;
+margin: -40px auto 0;
+}
+
+/* IMAGE */
+.hero-img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border-radius: 15px;
+margin-bottom: 20px;
+animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: scale(0.95); }
+to { opacity: 1; transform: scale(1); }
+}
+
+/* CARD */
+.today-card {
+background: white;
+padding: 20px;
+border-radius: 15px;
+margin-bottom: 20px;
+box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.today-menu-text {
+font-size: 18px;
+font-weight: bold;
+}
+
+/* BUTTON */
+.order-btn {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+background: #25D366;
+color: white;
+text-align: center;
+padding: 18px;
+font-size: 18px;
+text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍱 GKKa Meal – Jalalabad</h1>
+<p>Pure Veg & Homestyle Meals</p>
+</header>
+
+<div class="container">
+
+<img src="https://images.unsplash.com/photo-1626779848143-52e1f5799986" class="hero-img">
+
+<div class="today-card">
+<div class="today-menu-text" id="menu">Loading...</div>
+<p id="day"></p>
+</div>
+
+</div>
+
+<a href="https://wa.me/917237025707?text=I want to order GKKa Meal" class="order-btn">
+📲 Order on WhatsApp
+</a>
+
+<script>
+const url = "https://opensheet.elk.sh/186dqcz2f-w2aQOPQujd2P3Yo_HezZ6NaskTqTIQppts/Sheet1";
+
+fetch(url)
+.then(res => res.json())
+.then(data => {
+let today = new Date().toLocaleString('en-US', { weekday: 'long' });
+
+document.getElementById("day").innerText = "Today: " + today;
+
+let m = data.find(d => d.Day === today);
+
+if(m){
+document.getElementById("menu").innerText =
+m.Item1 + ", " + m.Item2 + ", " + m.Item3 + " | ₹" + m.Price;
+} else {
+document.getElementById("menu").innerText = "Menu not available";
+}
+});
+</script>
+
+</body>
+</html>
